@@ -888,3 +888,13 @@ Branch `endpoint-models`.
 **Next:** once TuneBench's Space is up, set `EVALBOARD_ENDPOINTS` on Preview,
 run the 250 Banking77 cases on the endpoint and Haiku 5.5, and add the
 comparison to RESULTS.md.
+
+## Dependency updates (2026-12-22)
+
+- Next.js 16.2.10 → 16.5.3 (still pinned exactly), plus `npm audit fix`.
+  `npm audit --omit=dev` went from 13 findings (2 critical) to 2 moderate.
+- Checked: types, lint, 126 unit and 81 DB tests, production build, and the
+  built app's pages and `/api/runs` over HTTP.
+
+**Known gap:** the 2 left are `minimatch` inside `@vercel/queue` 0.10.0. npm's
+only fix is a downgrade to 0.1.1, so wait for a new `@vercel/queue`.
